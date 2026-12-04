@@ -5,7 +5,7 @@ print(data.info())
 
 X = data[["sepal_length","sepal_width","petal_length","petal_width"]]
 y = data["species"]
-y = y.shape(-1,1)
+y = y.values.reshape(-1,1)
 from sklearn.preprocessing import OneHotEncoder
 ohe = OneHotEncoder(sparse_output=False)
 y = ohe.fit_transform(y)
@@ -33,7 +33,6 @@ print(crtest)
 print(crtrain)
 #neural network
 
-import tensorflow as tf
 from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import Dense
 sq = Sequential([
@@ -42,4 +41,9 @@ sq = Sequential([
     Dense(3,activation="softmax")
 ])
 sq.compile(optimizer = "adam", loss = "categorical_crossentropy", metrics = ["accuracy"])
-
+sq.fit(Xtrain,Ytrain,epochs = 50,batch_size = 5,validation_split = 0.1,verbose = 1)
+#epoch is one whole pass through the training data
+#batch size every time it goes through it repeats x amount of times
+loss,accuracy = sq.evaluate(Xtest,Ytest,verbose = 0)
+print(loss)
+print(accuracy)
